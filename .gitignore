@@ -1,0 +1,20 @@
+# Python & Django
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db.sqlite3-journal
+
+# Media & Uploads 
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# Zip files (This ignores any .zip files in the folder)
+*.zip
+
+# Environment variables
+.env

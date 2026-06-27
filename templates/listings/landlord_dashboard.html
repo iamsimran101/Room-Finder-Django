@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Landlord Dashboard - Room Finder</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .btn { display: inline-block; background: #28a745; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-right: 10px; }
+        .btn-listings { background: #17a2b8; }
+        .btn-danger { background: #dc3545; }
+        .logout-btn { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🏢 Welcome Landlord!</h1>
+    <p>This is your dashboard. Manage your properties here.</p>
+
+    <!-- The button to add a listing -->
+    <a href="{% url 'add_listing' %}" class="btn">➕ Add New Listing</a>
+
+    <!-- NEW: My Listings button -->
+    <a href="{% url 'my_listings' %}" class="btn btn-listings">📋 My Listings</a>
+
+    <br><br>
+    <p><em>Your listings will appear here soon.</em></p>
+
+    <form method="post" action="{% url 'logout' %}" class="logout-btn">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Logout</button>
+    </form>
+</body>
+</html>

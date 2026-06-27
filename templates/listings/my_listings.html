@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><title>My Listings</title>
+<style>
+body { font-family: Arial; max-width: 900px; margin: 30px auto; padding: 20px; }
+.listing-item { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 8px; }
+.btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; }
+.btn-edit { background: #ffc107; color: black; }
+.btn-delete { background: #dc3545; color: white; }
+.btn-add { background: #28a745; color: white; padding: 10px 20px; }
+</style>
+</head>
+<body>
+    <h1>📋 My Listings</h1>
+    <a href="{% url 'add_listing' %}" class="btn btn-add">+ Add New Listing</a>
+    <br><br>
+
+    {% if listings %}
+        {% for listing in listings %}
+            <div class="listing-item">
+                <h3>{{ listing.title }}</h3>
+                <p><strong>Status:</strong> {{ listing.status|capfirst }}</p>
+                <p><strong>Price:</strong> NPR {{ listing.monthly_rent }}</p>
+                <a href="{% url 'edit_listing' listing.id %}" class="btn btn-edit">✏️ Edit</a>
+                <a href="{% url 'delete_listing' listing.id %}" class="btn btn-delete">🗑️ Delete</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't posted any listings yet.</p>
+    {% endif %}
+
+    <br><br>
+    <a href="{% url 'landlord_dashboard' %}">← Back to Dashboard</a>
+</body>
+</html>

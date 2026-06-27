@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - Room Finder</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .btn { display: inline-block; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+        .logout-btn { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>🛡️ Welcome Admin!</h1>
+    <p>This is your admin panel. Manage listings and users here.</p>
+
+    <!-- Link to pending listings -->
+    <a href="{% url 'pending_listings' %}" class="btn">📋 Review Pending Listings</a>
+
+    <br><br>
+    <p><em>More admin features coming soon...</em></p>
+
+    <form method="post" action="{% url 'logout' %}" class="logout-btn">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>
